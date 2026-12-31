@@ -21,7 +21,7 @@ body {
     text-align: center;
     background:
       linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
-      url('dorz.jpeg') center/cover fixed;
+      url('file_0000000090648207acda8bc333523d73.png') center/cover fixed;
 }
 
 .container {
@@ -165,7 +165,7 @@ button {
 
 // BACKEND CONNECTION
 // Leave blank until your secure backend is deployed.
-const NOTIFICATION_URL = "https://palangga-notify.jpperez200125.workers.dev/notify";
+const NOTIFICATION_URL = "palangga-notify.jpperez200125.workers.dev";
 
 // Move NO button
 const yesBtn = document.getElementById("yesBtn");
@@ -267,7 +267,7 @@ yesBtn.addEventListener("click", async function() {
 
         } catch (error) {
             status.textContent =
-                "Your YES is displayed! Notification service unavailable.";
+                "";
         }
     }
 
