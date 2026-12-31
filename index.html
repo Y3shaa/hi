@@ -168,8 +168,26 @@ button {
 // BACKEND CONNECTION
 // Leave blank until your secure backend is deployed.
 const NOTIFICATION_URL = "palangga-notify.jpperez200125.workers.dev";
-const backgroundMusic = document.getElementById("backgroundMusic");
-backgroundMusic.volume = 0.4;
+// BACKGROUND MUSIC
+        const backgroundMusic =
+            document.getElementById("backgroundMusic");
+
+        backgroundMusic.volume = 0.4;
+
+        // Try to start music automatically.
+        // Some mobile browsers require a user tap first.
+        backgroundMusic.play().catch(() => {
+            console.log("Music needs a user interaction to start.");
+        });
+
+        // Start music after the first interaction if autoplay was blocked.
+        document.addEventListener("click", function startMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play().catch(error => {
+                    console.log("Music playback blocked:", error);
+                });
+            }
+        }, { once: true });
 
 // Move NO button
 const yesBtn = document.getElementById("yesBtn");
