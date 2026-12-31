@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Palangga ko ❤️</title>
 
     <style>
@@ -21,7 +19,7 @@
             align-items: center;
             background:
                 linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
-                url('file_0000000090648207acda8bc333523d73.png') center/cover no-repeat fixed;
+                url('dorz.jpeg') center/cover no-repeat fixed;
             font-family: Arial, sans-serif;
             text-align: center;
         }
@@ -51,32 +49,30 @@
         }
 
         @keyframes heartbeat {
-            0%, 50%, 100% {
-                transform: scale(1);
-            }
-            25%, 75% {
-                transform: scale(1.1);
-            }
+            0%, 50%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.1); }
         }
 
         .proposal {
-    width: min(100%, 430px);
-    margin-top: 30px;
-    padding: 25px 18px;
-    background: rgba(255,255,255,0.93);
-    border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            width: min(100%, 430px);
+            margin-top: 30px;
+            padding: 25px 18px;
+            background: transparent;
+            border-radius: 0;
+            box-shadow: none;
         }
 
         .proposal h3 {
-            color: #e6004c;
+            color: #ffb6c9;
             font-size: clamp(1.5rem, 5vw, 2rem);
+            text-shadow: 1px 2px 5px #000;
         }
 
         .proposal p {
-            color: #555;
+            color: white;
             font-size: 16px;
             line-height: 1.6;
+            text-shadow: 1px 2px 5px #000;
         }
 
         .button-area {
@@ -123,24 +119,27 @@
         .love-message {
             animation: fadeIn 1.5s ease-in-out;
             padding: 10px;
-            color: #e6004c;
+            color: white;
         }
 
         .love-message p {
             font-size: 16px;
             line-height: 1.8;
-            color: #444;
+            color: white;
             margin: 15px 0;
+            text-shadow: 1px 2px 5px #000;
         }
 
         .love-message h2 {
             font-size: 26px;
-            color: #ff1744;
+            color: #ffb6c9;
+            text-shadow: 1px 2px 5px #000;
         }
 
         .love-message h3 {
             font-size: 21px;
-            color: #e6004c;
+            color: #ffb6c9;
+            text-shadow: 1px 2px 5px #000;
         }
 
         .heart {
@@ -185,54 +184,50 @@
             <p>Choose wisely, palangga ko! 🥺❤️</p>
 
             <div class="button-area" id="buttonArea">
-
                 <button id="yesBtn">YES 💗</button>
-
                 <button id="noBtn">NO 🙈</button>
-
             </div>
 
             <div id="message"></div>
 
         </div>
-
     </div>
 
     <script>
-
         const yesBtn = document.getElementById("yesBtn");
         const noBtn = document.getElementById("noBtn");
         const buttonArea = document.getElementById("buttonArea");
         const message = document.getElementById("message");
 
-        // NO button moves whenever clicked
-        function moveNoButton() {
+        // Cloudflare Worker address
+        const NOTIFICATION_URL =
+            "https://palangga-notify.jpperez200125.workers.dev/notify";
 
+        // NO button moves when clicked
+        function moveNoButton() {
             const area = buttonArea.getBoundingClientRect();
             const button = noBtn.getBoundingClientRect();
 
-            const maxX = area.width - button.width;
-            const maxY = area.height - button.height;
+            const maxX = Math.max(0, area.width - button.width);
+            const maxY = Math.max(0, area.height - button.height);
 
-            const randomX = Math.random() * maxX;
-            const randomY = Math.random() * maxY;
-
-            noBtn.style.left = randomX + "px";
-            noBtn.style.top = randomY + "px";
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
             noBtn.style.right = "auto";
         }
 
         noBtn.addEventListener("click", moveNoButton);
 
-        // YES button shows a heartwarming message
-        yesBtn.addEventListener("click", function() {
+        // YES button displays message and requests notification
+        yesBtn.addEventListener("click", async function() {
+
+            // Prevent multiple clicks
+            yesBtn.disabled = true;
 
             buttonArea.style.display = "none";
-
             message.style.display = "block";
 
             message.innerHTML = `
-
                 <div class="love-message">
 
                     <div class="heart">❤️</div>
@@ -279,11 +274,31 @@
                     <div class="heart">💕</div>
 
                 </div>
-
             `;
 
-        });
+            // Send event to Cloudflare
+            try {
+                const response = await fetch(NOTIFICATION_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        event: "yes_clicked",
+                        proposal: "Palangga Forever"
+                    })
+                });
 
+                if (!response.ok) {
+                    throw new Error("Notification request failed");
+                }
+
+                console.log("Notification request accepted.");
+
+            } catch (error) {
+                console.error("Notification error:", error);
+            }
+        });
     </script>
 
 </body>
