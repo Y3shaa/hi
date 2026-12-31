@@ -4,30 +4,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Palangga ko ❤️</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url('dorz.jpeg') center/cover no-repeat fixed;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1, h2 {
+            margin: 8px 0;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: #ff0000;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 7vw, 4rem);
+            color: #ff0000;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 50%, 100% {
+                transform: scale(1);
+            }
+            25%, 75% {
+                transform: scale(1.1);
+            }
+        }
+
+        .proposal {
+            width: min(100%, 430px);
+            margin-top: 30px;
+            padding: 25px 18px;
+            background: rgba(255,255,255,0.93);
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .proposal h3 {
+            color: #e6004c;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+        }
+
+        .proposal p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .button-area {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            margin-top: 20px;
+        }
+
+        button {
+            position: absolute;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: left 0.2s, top 0.2s, transform 0.2s;
+        }
+
+        #yesBtn {
+            background: #ff4081;
+            color: white;
+            left: 10%;
+            top: 20px;
+        }
+
+        #noBtn {
+            background: #555;
+            color: white;
+            right: 10%;
+            top: 20px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #message {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .love-message {
+            animation: fadeIn 1.5s ease-in-out;
+            padding: 10px;
+            color: #e6004c;
+        }
+
+        .love-message p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #444;
+            margin: 15px 0;
+        }
+
+        .love-message h2 {
+            font-size: 26px;
+            color: #ff1744;
+        }
+
+        .love-message h3 {
+            font-size: 21px;
+            color: #e6004c;
+        }
+
+        .heart {
+            font-size: 65px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .proposal {
+                padding: 20px 12px;
+            }
+
+            .love-message p {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <div class="container">
 
         <h1>I love you</h1>
         <h2>♡ Dorenz Abellana ♡</h2>
 
         <div class="proposal">
+
             <h3>Will you be my Forever? 💍</h3>
+
             <p>Choose wisely, palangga ko! 🥺❤️</p>
 
             <div class="button-area" id="buttonArea">
+
                 <button id="yesBtn">YES 💗</button>
+
                 <button id="noBtn">NO 🙈</button>
+
             </div>
 
-            <h2 id="message"></h2>
+            <div id="message"></div>
+
         </div>
 
     </div>
 
-    <script src="scripts.js"></script>
+    <script>
+
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const buttonArea = document.getElementById("buttonArea");
+        const message = document.getElementById("message");
+
+        // NO button moves whenever clicked
+        function moveNoButton() {
+
+            const area = buttonArea.getBoundingClientRect();
+            const button = noBtn.getBoundingClientRect();
+
+            const maxX = area.width - button.width;
+            const maxY = area.height - button.height;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+            noBtn.style.right = "auto";
+        }
+
+        noBtn.addEventListener("click", moveNoButton);
+
+        // YES button shows a heartwarming message
+        yesBtn.addEventListener("click", function() {
+
+            buttonArea.style.display = "none";
+
+            message.style.display = "block";
+
+            message.innerHTML = `
+
+                <div class="love-message">
+
+                    <div class="heart">❤️</div>
+
+                    <h2>YAAAAAY! 🥹💕</h2>
+
+                    <h3>My Forever, Palangga ko! ❤️</h3>
+
+                    <p>
+                        Thank you for choosing me and for allowing
+                        me to be part of your beautiful life.
+                        You have no idea how happy I am right now.
+                    </p>
+
+                    <p>
+                        I may not be perfect, and I cannot promise
+                        that every day will be easy, but I promise
+                        to keep choosing you, respecting you,
+                        understanding you, and loving you
+                        through every season of life.
+                    </p>
+
+                    <p>
+                        I want to create beautiful memories with you,
+                        laugh with you, grow with you, and face
+                        life's challenges together.
+                    </p>
+
+                    <p>
+                        No matter what happens, I hope we never
+                        forget why we chose each other.
+                        Let's continue building a beautiful story
+                        together, one day at a time.
+                    </p>
+
+                    <h3>
+                        It's always you, my palangga ko. ❤️
+                    </h3>
+
+                    <h2>
+                        YOU AND ME, FOREVER! 💍
+                    </h2>
+
+                    <div class="heart">💕</div>
+
+                </div>
+
+            `;
+
+        });
+
+    </script>
+
 </body>
 </html>
