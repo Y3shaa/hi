@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Palangga ko ❤️</title>
+<title>Palangga Forever ❤️</title>
 
 <style>
 * {
@@ -20,181 +19,143 @@ body {
     justify-content: center;
     font-family: Arial, sans-serif;
     text-align: center;
-    color: white;
     background:
-        radial-gradient(circle at top left, #ff8eb5, transparent 45%),
-        radial-gradient(circle at bottom right, #9b5de5, transparent 45%),
-        linear-gradient(135deg, #240046, #5a189a, #c9184a);
-    overflow-x: hidden;
+      linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+      url('dorz.jpeg') center/cover fixed;
 }
 
-.proposal {
+.container {
     width: 100%;
-    max-width: 520px;
-    padding: 20px 10px;
-    background: transparent;
+    max-width: 480px;
 }
 
-.heart {
-    font-size: 55px;
-    margin: 15px 0;
-    animation: heartbeat 1.2s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.18); }
+h1, h2 {
+    color: red;
+    animation: heartbeat 1.5s infinite;
 }
 
 h1 {
-    font-size: clamp(32px, 8vw, 45px);
+    font-size: clamp(40px, 10vw, 70px);
 }
 
 h2 {
-    font-size: clamp(24px, 6vw, 32px);
+    font-size: clamp(25px, 7vw, 42px);
 }
 
-h3 {
-    font-size: clamp(19px, 5vw, 24px);
+@keyframes heartbeat {
+    0%, 50%, 100% { transform: scale(1); }
+    25%, 75% { transform: scale(1.1); }
 }
 
-p {
+.proposal {
+    margin-top: 30px;
+    padding: 20px;
+    background: transparent;
+}
+
+.proposal h3 {
+    color: #ff4d79;
+    font-size: 28px;
+    text-shadow: 1px 1px 3px white;
+}
+
+.proposal p {
+    color: white;
     font-size: 17px;
-    line-height: 1.7;
+    text-shadow: 1px 1px 4px black;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 35px;
-    min-height: 65px;
+.button-area {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    margin-top: 20px;
 }
 
 button {
+    position: absolute;
+    padding: 14px 30px;
     border: none;
     border-radius: 30px;
-    padding: 15px 32px;
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 5px 15px #0004;
 }
 
 #yesBtn {
-    background: #ff4d8d;
+    left: 10%;
+    top: 20px;
+    background: #ff4081;
     color: white;
 }
 
 #noBtn {
-    background: white;
-    color: #c9184a;
+    right: 10%;
+    top: 20px;
+    background: #555;
+    color: white;
 }
 
 #message {
     display: none;
+    color: white;
+    text-shadow: 1px 1px 5px black;
 }
 
 .love-message {
-    animation: appear 1s ease;
+    animation: fadeIn 1.5s ease;
 }
 
-@keyframes appear {
+.love-message p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+.status {
+    font-size: 13px;
+    color: white;
+    margin-top: 15px;
+}
+
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-
-.small-note {
-    font-size: 13px;
-    opacity: .8;
-    margin-top: 25px;
-}
 </style>
 </head>
 
 <body>
 
-<div class="proposal">
+<div class="container">
 
-    <div id="proposalContent">
+    <h1>I love you</h1>
+    <h2>♡ Dorenz Abellana ♡</h2>
 
-        <div class="heart">❤️</div>
+    <div class="proposal">
 
-        <h1>I Love You</h1>
+        <h3>Will you be my Forever? 💍</h3>
 
-        <h3>♡ Dorenz Abellana ♡</h3>
+        <p>Choose wisely, palangga ko! 🥺❤️</p>
 
-        <h2>Will you be my Forever? 💍</h2>
-
-        <div class="buttons" id="buttonArea">
+        <div class="button-area" id="buttonArea">
             <button id="yesBtn">YES 💗</button>
             <button id="noBtn">NO 🙈</button>
         </div>
 
-        <p class="small-note">
-            A little question from someone who cares about you. ❤️
-        </p>
+        <div id="message"></div>
 
-    </div>
-
-    <div id="message">
-
-        <div class="love-message">
-
-            <div class="heart">❤️</div>
-
-            <h2>YAAAAAY! 🥹💕</h2>
-
-            <h3>My Forever, Palangga ko! ❤️</h3>
-
-            <p>
-                Thank you for choosing me and for allowing
-                me to be part of your beautiful life.
-                You have no idea how happy I am right now.
-            </p>
-
-            <p>
-                I may not be perfect, and I cannot promise
-                that every day will be easy, but I promise
-                to keep choosing you, respecting you,
-                understanding you, and loving you
-                through every season of life.
-            </p>
-
-            <p>
-                I want to create beautiful memories with you,
-                laugh with you, grow with you, and face
-                life's challenges together.
-            </p>
-
-            <p>
-                No matter what happens, I hope we never
-                forget why we chose each other.
-                Let's continue building a beautiful story
-                together, one day at a time.
-            </p>
-
-            <h3>
-                It's always you, my palangga ko. ❤️
-            </h3>
-
-            <h2>YOU AND ME, FOREVER! 💍</h2>
-
-            <div class="heart">💕</div>
-
-            <p id="notificationStatus" class="small-note">
-                ❤️
-            </p>
-
-        </div>
+        <p class="status" id="status"></p>
 
     </div>
 
@@ -202,82 +163,112 @@ button {
 
 <script>
 
-// CLOUDFLARE NOTIFICATION ADDRESS
-const NOTIFICATION_URL =
-"https://palangga-notify.jpperez200125.workers.dev/notify";
+// BACKEND CONNECTION
+// Leave blank until your secure backend is deployed.
+const NOTIFICATION_URL = "https://palangga-notify.jpperez200125.workers.dev/notify";
 
+// Move NO button
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
-
 const buttonArea = document.getElementById("buttonArea");
-const proposalContent = document.getElementById("proposalContent");
 const message = document.getElementById("message");
+const status = document.getElementById("status");
 
-const notificationStatus =
-document.getElementById("notificationStatus");
-
-// MOVE THE NO BUTTON
 function moveNoButton() {
 
-    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+    const area = buttonArea.getBoundingClientRect();
+    const button = noBtn.getBoundingClientRect();
 
-    noBtn.style.position = "fixed";
+    const maxX = Math.max(0, area.width - button.width);
+    const maxY = Math.max(0, area.height - button.height);
 
-    noBtn.style.left =
-    Math.max(10, Math.random() * maxX) + "px";
-
-    noBtn.style.top =
-    Math.max(10, Math.random() * maxY) + "px";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+    noBtn.style.right = "auto";
 }
 
 noBtn.addEventListener("click", moveNoButton);
 
-
 // YES BUTTON
 yesBtn.addEventListener("click", async function() {
 
-    // Prevent multiple clicks
-    yesBtn.disabled = true;
-
-    // Hide buttons
     buttonArea.style.display = "none";
+    status.textContent = "";
 
-    // Show love message
     message.style.display = "block";
 
-    // Send notification to Cloudflare
-    try {
+    message.innerHTML = `
+      <div class="love-message">
 
-        const response = await fetch(NOTIFICATION_URL, {
+        <div class="heart">❤️</div>
 
-            method: "POST",
+        <h2>YAAAAAY! 🥹💕</h2>
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+        <h3>My Forever, Palangga ko!</h3>
 
-            body: JSON.stringify({
-                event: "yes_clicked",
-                proposal: "Palangga Forever"
-            })
+        <p>
+        Thank you for choosing me and for allowing
+        me to be part of your beautiful life.
+        You have no idea how happy I am right now.
+        </p>
 
-        });
+        <p>
+        I may not be perfect, and I cannot promise
+        that every day will be easy, but I promise
+        to keep choosing you, respecting you,
+        understanding you, and loving you
+        through every season of life.
+        </p>
 
-        if (!response.ok) {
-            throw new Error("Notification request failed");
+        <p>
+        I want to create beautiful memories with you,
+        laugh with you, grow with you, and face
+        life's challenges together.
+        </p>
+
+        <p>
+        No matter what happens, I hope we never
+        forget why we chose each other.
+        Let's continue building a beautiful story
+        together, one day at a time.
+        </p>
+
+        <h3>It's always you, my palangga ko. ❤️</h3>
+
+        <h2>YOU AND ME, FOREVER! 💍</h2>
+
+        <div class="heart">💕</div>
+
+      </div>
+    `;
+
+    // Send event only when a secure backend URL is configured.
+    if (NOTIFICATION_URL) {
+        try {
+            const response = await fetch(
+                NOTIFICATION_URL,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        event: "yes_clicked",
+                        proposal: "Palangga Forever"
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Notification failed");
+            }
+
+            status.textContent = "Response recorded successfully ❤️";
+
+        } catch (error) {
+            status.textContent =
+                "Your YES is displayed! Notification service unavailable.";
         }
-
-        notificationStatus.textContent =
-        "YES response notification sent! ❤️";
-
-    } catch (error) {
-
-        console.error("Notification error:", error);
-
-        notificationStatus.textContent =
-        "Your YES message is displayed. Notification service is unavailable.";
-
     }
 
 });
